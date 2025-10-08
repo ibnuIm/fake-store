@@ -2,16 +2,17 @@ import { atom } from "jotai";
 
 export const cartAtom = atom([]);
 
-export const addToCartAtom = atom(null, (get, set, newItem) => {
+export const addToCartAtom = atom(null, (get, set, product) => {
   const prevCart = get(cartAtom);
-  const existingItem = prevCart.find((item) => item.id === newItem.id);
+  const existingItem = prevCart.find((item) => item.id === product.id);
 
   if (existingItem) {
-    const updatedCart = prevCart.map((item) =>
-      item.id === newItem.id ? { ...item, quantity: item.quantity + newItem.quantity } : item
+    const newCart = prevCart.map((item) =>
+      item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
     );
-    set(cartAtom, updatedCart);
+    set(cartAtom, newCart);
   } else {
+    const newItem = { ...product, quantity: 1 };
     set(cartAtom, [...prevCart, newItem]);
   }
 });
@@ -21,8 +22,23 @@ export const removeFromCartAtom = atom(null, (get, set, id) => {
   set(cartAtom, newCart);
 });
 
-export const updateQuantityAtom = atom(null, (get, set, { id, quantity }) => {
-  const newCart = get(cartAtom).map((item) => (item.id === id ? { ...item, quantity } : item));
+export const updateQuantityAtom = atom(null, (get, set, { id, type }) => {
+  const cart = get(cartAtom);
+
+  const newCart = cart.map((item) => {
+    if (item.id !== id) return;
+
+    let newQTY = item.quantity;
+
+    if (type === "increase") {
+      newQTY += 1;
+    } else if (type === "decrease") {
+      newQTY = Math.max(1, newQTY - 1);
+    }
+
+    return { ...item, quantity: newQTY };
+  });
+
   set(cartAtom, newCart);
 });
 
