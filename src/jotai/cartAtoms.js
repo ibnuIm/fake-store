@@ -26,7 +26,7 @@ export const updateQuantityAtom = atom(null, (get, set, { id, type }) => {
   const cart = get(cartAtom);
 
   const newCart = cart.map((item) => {
-    if (item.id !== id) return;
+    if (item.id !== id) return item;
 
     let newQTY = item.quantity;
 
