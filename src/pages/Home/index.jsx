@@ -1,14 +1,17 @@
-import Navbar from "../../components/Navbar";
+import Hero from "../../components/Hero";
+import MainLayout from "../../components/MainLayout";
 import Sidebar from "../../components/Sidebar";
 import ProductList from "../../features/product/pages/ProductList";
 
 const index = () => {
   return (
-    <section>
-      <Navbar />
-      <Sidebar />
-      <ProductList />
-    </section>
+    <>
+      <Hero />
+      <MainLayout>
+        <Sidebar />
+        <ProductList />
+      </MainLayout>
+    </>
   );
 };
 

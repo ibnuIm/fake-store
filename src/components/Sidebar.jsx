@@ -13,22 +13,33 @@ const Sidebar = () => {
     <div
       className={`${
         isOpen ? "right-0" : "-right-full"
-      } w-full bg-white fixed top-0 h-full shadow-2xl md:w-[35vw] xl:w-[30vw] transition-all duration-300 z-20 px-4 lg:px-[35px] overflow-y-scroll hide-scrollbar`}
+      } w-full bg-white fixed top-0 h-full shadow-2xl md:w-[35vw] xl:w-[30vw] transition-all duration-300 z-20 px-4 lg:px-[35px] overflow-y-scroll hide-scrollbar z-30`}
     >
       <div className="flex justify-between items-center py-6 border-b">
-        <div className="uppercase text-sm font-semibold">Shopping Bag(0)</div>
-        <button onClick={close} className="cursor-pointer w-8 h-8 flex justify-center items-center">
+        <div className="uppercase text-sm font-semibold">
+          Shopping Bag({cart.length})
+        </div>
+        <button
+          onClick={close}
+          className="cursor-pointer w-8 h-8 flex justify-center items-center"
+        >
           <IoArrowForward className="text-2xl" />
         </button>
       </div>
       <div>
-        <EachUtils of={cart} render={(item, index) => <CartItem item={item} key={item?.id ?? index} />} />
+        <EachUtils
+          of={cart}
+          render={(item, index) => (
+            <CartItem item={item} key={item?.id ?? index} />
+          )}
+        />
       </div>
       {cart.length !== 0 ? (
         <div className="bg-pink-200 flex flex-col gap-y-3 py-4 mt-4 px-4">
           <div className="flex w-full justify-between items-center">
             <div className="uppercase font-semibold">
-              <span className="mr-2">Total: </span>$ {parseFloat(totalPrice).toFixed(2)}
+              <span className="mr-2">Total: </span>${" "}
+              {parseFloat(totalPrice).toFixed(2)}
             </div>
             <button
               onClick={() => clearCart()}
