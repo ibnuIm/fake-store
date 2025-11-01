@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { IoClose } from "react-icons/io5";
 import { IoMdAdd, IoMdRemove } from "react-icons/io";
 import { useCart } from "../../../hooks/useCart";
+import { formatDollar } from "../../../utils/actions";
 
 const CartItem = ({ item }) => {
   const { removeItem, updateQuantity } = useCart();
@@ -21,7 +22,10 @@ const CartItem = ({ item }) => {
             >
               {title}
             </Link>
-            <button onClick={() => removeItem(id)} className="text-xl cursor-pointer">
+            <button
+              onClick={() => removeItem(id)}
+              className="text-xl cursor-pointer"
+            >
               <IoClose className="text-gray-500 hover:text-red-500 transition" />
             </button>
           </div>
@@ -35,7 +39,9 @@ const CartItem = ({ item }) => {
                 <IoMdRemove />
               </button>
               {/* quantity */}
-              <div className="h-full flex justify-center items-center px-2">{quantity}</div>
+              <div className="h-full flex justify-center items-center px-2">
+                {quantity}
+              </div>
               {/* icon plus */}
               <button
                 onClick={() => updateQuantity({ id, type: "increase" })}
@@ -44,9 +50,11 @@ const CartItem = ({ item }) => {
                 <IoMdAdd />
               </button>
             </div>
-            <div className="flex-1 flex items-center justify-around">$ {price}</div>
+            <div className="flex-1 flex items-center justify-around">
+              {formatDollar(price)}
+            </div>
             <div className="flex-1 flex justify-end items-center text-gray-800 font-medium">
-              $ {parseFloat(price * quantity).toFixed(2)}
+              {formatDollar(price * quantity)}
             </div>
           </div>
         </div>

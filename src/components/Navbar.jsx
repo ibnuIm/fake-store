@@ -3,10 +3,9 @@ import { useCart } from "../hooks/useCart";
 import { useSidebar } from "../hooks/useSidebar";
 
 import { IoBagOutline } from "react-icons/io5";
-import Logo from "../assets/shopper.png";
 import EachUtils from "../utils/EachUtils";
 
-const Navbar = () => {
+const Navbar = ({ onNavbarClick }) => {
   const [isActive, setIsActive] = useState(false);
   const { toggle } = useSidebar();
   const { cart } = useCart();
@@ -18,18 +17,8 @@ const Navbar = () => {
   }, []);
 
   const navOptions = [
-    {
-      name: "Home",
-      link: "/",
-    },
-    {
-      name: "About",
-      link: "/about",
-    },
-    {
-      name: "Contact",
-      link: "/contact",
-    },
+    { id: 1, name: "Home" },
+    { id: 2, name: "Product" },
   ];
 
   return (
@@ -44,9 +33,11 @@ const Navbar = () => {
             <ul className="menu menu-horizontal px-1">
               <EachUtils
                 of={navOptions}
-                render={(item) => (
-                  <li key={item.name}>
-                    <a href={item.link}>{item.name}</a>
+                render={(option, index) => (
+                  <li key={index}>
+                    <button onClick={() => onNavbarClick(option.id)}>
+                      {option.name}
+                    </button>
                   </li>
                 )}
               />
@@ -60,7 +51,7 @@ const Navbar = () => {
             >
               <IoBagOutline className="text-2xl" />
               {cart.length !== 0 && (
-                <div className="bg-red-500 absolute -right-2 -bottom-2 text-[12px] w-[18px] text-white rounded-full flex justify-center items-center">
+                <div className="bg-red-500 absolute right-1  bottom-1 text-[12px] w-[18px] text-white rounded-full flex justify-center items-center">
                   {cart.length}
                 </div>
               )}

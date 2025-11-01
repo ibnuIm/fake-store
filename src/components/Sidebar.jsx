@@ -4,6 +4,7 @@ import { useSidebar } from "../hooks/useSidebar.js";
 import { useCart } from "../hooks/useCart.js";
 import EachUtils from "../utils/EachUtils.jsx";
 import CartItem from "../features/cart/component/CartItem.jsx";
+import { formatDollar } from "../utils/actions.js";
 
 const Sidebar = () => {
   const { isOpen, close } = useSidebar();
@@ -13,7 +14,7 @@ const Sidebar = () => {
     <div
       className={`${
         isOpen ? "right-0" : "-right-full"
-      } w-full bg-white fixed top-0 h-full shadow-2xl md:w-[35vw] xl:w-[30vw] transition-all duration-300 z-20 px-4 lg:px-[35px] overflow-y-scroll hide-scrollbar z-30`}
+      } w-full bg-white fixed top-0 h-full shadow-2xl md:w-[35vw] xl:w-[30vw] transition-all duration-300 z-30 px-4 lg:px-[35px] overflow-y-scroll hide-scrollbar`}
     >
       <div className="flex justify-between items-center py-6 border-b">
         <div className="uppercase text-sm font-semibold">
@@ -38,8 +39,8 @@ const Sidebar = () => {
         <div className="bg-pink-200 flex flex-col gap-y-3 py-4 mt-4 px-4">
           <div className="flex w-full justify-between items-center">
             <div className="uppercase font-semibold">
-              <span className="mr-2">Total: </span>${" "}
-              {parseFloat(totalPrice).toFixed(2)}
+              <span className="mr-2">Total: </span>
+              {formatDollar(totalPrice)}
             </div>
             <button
               onClick={() => clearCart()}
